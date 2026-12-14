@@ -10,3 +10,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:var(--pa
 .flow figcaption{display:flex;justify-content:center;align-items:baseline;gap:.55em;flex-wrap:wrap;margin:14px 0 0;font-size:.91rem;color:var(--dim)}
 .flow figcaption b{color:var(--green)}
 @media(max-width:540px){.product-photo{width:100%}.product-photo figcaption{padding:10px}.flow img{border-radius:8px}.flow figcaption{gap:.35em;font-size:.80rem}}
+.product-photo{width:min(100%,290px);justify-self:center}
+.photo-window{aspect-ratio:1.06;overflow:hidden;background:#17271d}
+.product-photo .photo-window img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 47%;transform:scale(1.46);transform-origin:50% 53%}
+@media(max-width:540px){.product-photo{width:min(100%,245px);justify-self:start}}
