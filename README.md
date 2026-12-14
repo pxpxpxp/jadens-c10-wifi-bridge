@@ -1,6 +1,6 @@
 # JADENS C10 Wi-Fi Bridge
 
-Add Wi-Fi to a USB-only **JADENS C10** thermal label printer without replacing it, dedicating a Raspberry Pi, or using a vendor mobile app. A small **Freenove FNK0085B** handles the USB connection. A Mac prints using the C10 driver; Croplet is optional.
+Add local-network Wi-Fi printing to a **JADENS C10** thermal label printer through its USB port without replacing it, dedicating a Raspberry Pi, or using a vendor mobile app. A small **Freenove FNK0085B** handles the USB connection. A Mac prints using the C10 driver; Croplet is optional.
 
 **Beta:** The printer has been detected over USB on the actual hardware. Wi-Fi association, Bonjour discovery in macOS, and a physical print from the network have not been verified. Don't assume other printer or board revisions work.
 

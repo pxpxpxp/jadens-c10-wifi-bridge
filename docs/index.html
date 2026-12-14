@@ -2,19 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Give a USB-only JADENS C10 label printer Wi-Fi with an ESP32-S3. Hardware, firmware, and beta setup notes.">
+<meta name="description" content="Add local-network Wi-Fi printing to a JADENS C10 via its USB port with an ESP32-S3. Hardware, firmware, and beta setup notes.">
 <title>JADENS C10 Wi-Fi Bridge</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="wrap mast"><a class="word" href="./">C10<span> / </span>WI-FI BRIDGE</a><nav aria-label="Section links"><a href="#hardware">Hardware</a><a href="#install">Install</a><a href="#testing">Testing</a></nav></header>
+<header class="wrap mast"><a class="word" href="./">C10<span> / </span>WI-FI BRIDGE</a><nav aria-label="Section links"><a href="#how-it-works">How it works</a><a href="#hardware">Hardware</a><a href="#install">Install</a><a href="#testing">Testing</a></nav></header>
 <main>
 <section class="wrap hero"><div>
 <div class="tag">BETA 0.1.2 <span>·</span> ESP32-S3</div>
 <h1>Keep the printer.<br><em>Lose the long cable.</em></h1>
-<p>Give a USB-only JADENS C10 label printer its own spot on your Wi-Fi network. A small Freenove board does the bridging, so you can print from a Mac without a Raspberry Pi or a vendor mobile app.</p>
+<p>Put your JADENS C10 on your home Wi-Fi network through its USB port. A small Freenove board does the bridging, so you can print from a Mac without a Raspberry Pi or a vendor mobile app.</p>
 <div class="buttons"><a class="primary" href="setup/">Open guided setup</a><a class="secondary" href="downloads/C10-Freenove-FNK0085B-16MB-WiFi-Beta-0.1.2.zip">Download firmware</a></div>
-</div><div class="art" aria-hidden="true"><div class="grid"></div><div class="machine"><i></i><i></i><i></i><span></span></div><div class="ticket"><div>JADENS C10</div><strong>USB → Wi-Fi</strong><div class="barcode"></div><div>PRINTER BRIDGE <b>01</b></div></div></div></section>
+</div><figure class="product-photo">
+<img src="images/jadens-c10.webp" width="679" height="640" alt="Black JADENS C10 thermal printer with blue trim feeding a shipping label" fetchpriority="high">
+<figcaption>JADENS C10 <a href="https://jadens.com/products/jadens-c10-bluetooth-thermal-label-printer">Manufacturer photo</a></figcaption>
+</figure></section>
 <section class="wrap strip" aria-label="Print path"><div><small>01 · PREPARE</small><strong>Mac + C10 driver</strong></div><div><small>02 · SEND</small><strong>Wi-Fi / TCP 9100</strong></div><div><small>03 · RELAY</small><strong>Freenove FNK0085B</strong></div><div><small>04 · PRINT</small><strong>USB → JADENS C10</strong></div></section>
+<section class="wrap panel" id="how-it-works"><div class="tag">THE LITTLE WI-FI TRICK</div>
+<h2>The bridge does the wireless part.</h2>
+<p class="how-copy">Your Mac sends a print job over Wi-Fi to the Freenove. The board forwards those bytes to the C10 over USB. The printer stays exactly as it is.</p>
+<figure class="flow"><img src="images/wifi-bridge.svg" width="1000" height="310" loading="lazy" alt="Mac sends a job over Wi-Fi to the Freenove bridge, which sends it to the JADENS C10 over a short USB cable."><figcaption><span>Mac</span><b>Wi-Fi →</b><span>Freenove</span><b>USB →</b><span>JADENS C10</span></figcaption></figure>
+</section>
 <section class="wrap panel" id="hardware">
 <div class="tag">PARTS LIST</div><h2>What to have on hand</h2>
 <div class="cards"><article><h3>A JADENS C10</h3><p>Keep its own power supply and USB printer cable. No printer firmware changes are needed.</p></article>
