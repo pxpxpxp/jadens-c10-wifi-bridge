@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C10 Wi-Fi Bridge • Firmware guide</title><link rel="stylesheet" href="style.css"></head><body><main class="wrap panel"><a href="./">← Back to C10 Wi-Fi Bridge</a>
+<h1 id="freenove-fnk0085b--jadens-c10-wi-fi-print-bridge">Freenove
+FNK0085B • JADENS C10 Wi-Fi Print Bridge</h1>
+<h2 id="beta-012--compiled-not-yet-hardware-validated">Beta 0.1.2 —
+compiled, not yet hardware-validated</h2>
+<p>This uses a dedicated <strong>Freenove ESP32-S3-WROOM FNK0085B, 16 MB
+flash</strong> as a raw USB-to-Wi-Fi relay for the JADENS/Beeprt C10.
+The printer should be available even with Croplet closed. There is no
+cloud service, AirPrint, or JADENS app. The Mac still needs a C10
+printer driver that works with an HP JetDirect socket. This is
+<strong>not</strong> a standalone PDF renderer.</p>
+<h3 id="connect-the-hardware">Connect the hardware</h3>
+<ul>
+<li>Use a USB data cable from your Mac to the Freenove port marked
+<strong>USB-UART</strong> for flashing, serial logs and
+configuration.</li>
+<li>Plug a <strong>USB-C male to USB-A female data/OTG adapter</strong>
+into the Freenove port marked <strong>USB/OTG</strong>. Connect the
+printer’s existing USB cable to it. Keep the C10 connected to its own
+power supply.</li>
+<li>For normal use, the <strong>USB-UART</strong> port can be plugged
+into a 5 V USB supply instead of the Mac.</li>
+<li>Do not use these images on an Arduino Nano or a different ESP32
+board.</li>
+</ul>
+<p>If version 0.1.1 USB Diagnostics already reported
+<code>353d:124d</code>, <code>07/01/02</code>, and bulk OUT endpoint
+<code>02</code>, skip directly to the Wi-Fi bridge below.</p>
+<h3
+id="first-boot-check-the-usb-device-without-sending-a-print-job">First
+boot: check the USB device without sending a print job</h3>
+<p>Download the ZIP on the Mac, unzip it, then open Terminal in the
+unzipped folder. Install Espressif's flasher locally and check which
+serial device appears:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install esptool==5.3.0 pyserial==3.5</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> serial.tools.list_ports</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">shasum</span> <span class="at">-a</span> 256 <span class="at">-c</span> SHA256SUMS.txt</span></code></pre></div>
+<p>Set <code>PORT</code> below to the actual USB-UART device. Confirm
+only the Freenove is connected before flashing. Close any existing
+serial monitor. This overwrites the Freenove board’s firmware, not the
+printer’s firmware. After the first command, confirm that the chip is
+ESP32-S3 and the detected flash size is 16 MB before running the other
+lines.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">PORT</span><span class="op">=</span>/dev/cu.usbserial-REPLACE_ME</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> esptool <span class="at">--chip</span> esp32s3 <span class="at">--port</span> <span class="st">&quot;</span><span class="va">$PORT</span><span class="st">&quot;</span> flash-id</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> esptool <span class="at">--chip</span> esp32s3 <span class="at">--port</span> <span class="st">&quot;</span><span class="va">$PORT</span><span class="st">&quot;</span> write-flash 0x0 C10-USB-Diagnostics-FNK0085B.bin</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> serial.tools.miniterm <span class="st">&quot;</span><span class="va">$PORT</span><span class="st">&quot;</span> 115200</span></code></pre></div>
+<p>If you want to keep the factory firmware, back it up
+<strong>after</strong> checking the flash ID and <strong>before</strong>
+running the first write command:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> esptool <span class="at">--chip</span> esp32s3 <span class="at">--port</span> <span class="st">&quot;</span><span class="va">$PORT</span><span class="st">&quot;</span> read-flash 0x0 0x1000000 FNK0085B-factory-backup.bin</span></code></pre></div>
+<p>Keep that backup private. A GUI flasher should use the ESP32-S3
+target, the USB-UART port and address <code>0x0</code>; use the merged
+file as the only input. No separate bootloader or partition images are
+needed. The included files omit unused padding, but their flash headers
+are set to 16 MB. Do not select “erase all flash.”</p>
+<p>Reconnect the C10's USB cable after opening the monitor. The scanner
+lists VID/PID, interface class and endpoints; it does not join Wi-Fi or
+print. Version 0.1.2 accepts the observed C10 USB identity
+<code>353d:124d</code> with product string <code>Printer</code>, as well
+as the original C10 naming match. Either path still requires a
+<strong>07/01/01 or 07/01/02</strong> interface with a bulk OUT
+endpoint. If it reports an unsupported device or interface, keep the log
+for diagnosis instead of trying random firmware. Press
+<strong>Control-]</strong> to leave the monitor before flashing.</p>
+<h3 id="flash-the-wi-fi-bridge-and-provision-it">Flash the Wi-Fi bridge
+and provision it</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> esptool <span class="at">--chip</span> esp32s3 <span class="at">--port</span> <span class="st">&quot;</span><span class="va">$PORT</span><span class="st">&quot;</span> write-flash 0x0 C10-WiFi-Bridge-FNK0085B.bin</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> setup-wifi.py <span class="st">&quot;</span><span class="va">$PORT</span><span class="st">&quot;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> serial.tools.miniterm <span class="st">&quot;</span><span class="va">$PORT</span><span class="st">&quot;</span> 115200</span></code></pre></div>
+<p>Use a <strong>2.4 GHz</strong> protected Wi-Fi network on the same
+LAN as the Mac. The setup script prompts locally and saves credentials
+on the board; the password is not echoed or sent to any external
+service. The credentials are stored in ordinary device flash, not
+hardware-encrypted. Enter <code>status</code> followed by a newline in
+the monitor for current status; <code>forget</code> clears the saved
+credentials. The firmware starts no Wi-Fi setup hotspot, no web panel
+and no network configuration service. TCP 9100 is unauthenticated: keep
+it on a trusted LAN and do not forward it to the internet.</p>
+<h3 id="prove-it-works-from-any-mac-app">Prove it works from any Mac
+app</h3>
+<ol type="1">
+<li>With the C10 connected and reported ready, run
+<code>dns-sd -B _pdl-datastream._tcp local.</code> on the Mac and look
+for <strong>JADENS C10</strong>. Press Control-C to stop. It should
+withdraw the service when the printer is physically disconnected.</li>
+<li>Open <strong>System Settings → Printers &amp; Scanners → Add
+Printer</strong>. Select <strong>JADENS C10</strong> if macOS shows it
+by name. Under <strong>Use</strong>, select the C10/BY-C10 driver, not
+Generic PostScript or AirPrint. <a
+href="https://jadens.com/pages/c10-download-and-video">JADENS standalone
+Mac driver</a>.</li>
+<li>First print a single 4×6 sample from <strong>Preview</strong> at
+<strong>actual size</strong>. Confirm the physical output and barcode
+quality. Then print the same sample from <strong>Croplet</strong> to the
+same queue. Neither app is required for the bridge to stay online.</li>
+<li>If Bonjour shows a service but the Mac does not offer it in Add
+Printer, try the IP tab with <strong>HP Jetdirect – Socket</strong> and
+the serial log’s IP address. This isolates the driver and USB transport
+from discovery; a successful IP add does not pass the discovery
+milestone.</li>
+<li>If the serial log says a job was interrupted, clear any queued
+duplicate, then reconnect the printer USB cable before trying another
+label. The bridge does not retransmit partial jobs on its own. “USB
+transfer complete” is not confirmation that paper came out.</li>
+</ol>
+<p>If the C10 driver works over direct USB but fails with the IP queue,
+capture the Mac’s queue error and board log. Do not switch it to a
+generic driver just to make the job disappear from the queue.</p>
+<h3 id="build-notes">Build notes</h3>
+<ul>
+<li>Build: Arduino CLI 1.3.1, Espressif Arduino core 3.3.10.</li>
+<li>Board profile:
+<code>esp32:esp32:esp32s3:FlashSize=16M,USBMode=default,CDCOnBoot=default,PSRAM=disabled</code>.</li>
+<li>USB dependency: <strong>EspUsbHost 2.11.1</strong> at Git commit
+<code>64d4c696645c376534041a188f6c0eeee71078e8</code>, distributed
+separately under its original license. See Source/BUILD.txt for the
+exact commands.</li>
+<li>The firmware is raw TCP 9100 → printer class USB bulk OUT. It
+publishes <code>_pdl-datastream._tcp</code> via Bonjour only if the
+printer is bound, and does not advertise IPP, AirPrint, or generic PDF
+capability.</li>
+<li>What was checked: ARM-independent policy tests, both ESP32-S3
+firmware builds, image layout and checksums. What remains: version 0.1.2
+boot/binding and printing on the physical FNK0085B, macOS discovery UI,
+vendor driver over the network, label quality and USB reconnect
+handling.</li>
+</ul>
+</main></body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'"><title>C10 Setup · JADENS Wi-Fi Bridge</title><link rel="stylesheet" href="setup.css"></head>
+<body><main>
+<a href="../">← Project guide</a>
+<p class="tag">C10 WI-FI BRIDGE · BETA</p>
+<h1>Set up your printer bridge</h1>
+<p>Use Chrome or Edge on a desktop with a USB data cable. Connect the Mac to <strong>USB-UART</strong> and the powered printer to <strong>USB/OTG</strong>. Close any other serial monitor first.</p>
+<p id="unsupported" role="alert" hidden>Web Serial is unavailable in this browser. Open this HTTPS page in desktop Chrome or Edge, or use the flashing steps in the <a href="../">project guide</a>.</p>
+<section aria-labelledby="flash-title"><h2 id="flash-title">1. Install firmware</h2>
+<p>Only for the Freenove FNK0085B (ESP32-S3, 16 MB). Flashing replaces the board’s firmware, not the printer’s. Start with diagnostics unless USB detection is already confirmed.</p>
+<label for="firmware">Build</label>
+<select id="firmware"><option value="diagnostics">USB Diagnostics 0.1.1</option><option value="bridge">Wi-Fi Bridge 0.1.2</option></select>
+<label class="check"><input id="confirm" type="checkbox"> This is my 16 MB FNK0085B and I want to replace its firmware.</label>
+<button id="flash" disabled>Choose USB port and flash</button>
+<progress id="progress" max="100" value="0" aria-label="Firmware write progress"></progress>
+<p id="flash-state" role="status"></p>
+<details><summary>Flash log</summary><pre id="flash-log" aria-label="Flash log"></pre></details>
+</section>
+<section aria-labelledby="wifi-title"><h2 id="wifi-title">2. Connect to Wi-Fi</h2>
+<p>Install the Wi-Fi Bridge first. Use a trusted 2.4 GHz network. Your password is passed directly to the board over USB, not sent over the network by this page.</p>
+<form id="wifi" autocomplete="off">
+<label for="ssid">Wi-Fi network name</label><input id="ssid" required maxlength="32" autocomplete="off">
+<label for="pass">Wi-Fi password</label><input id="pass" required type="password" maxlength="63" autocomplete="off">
+<button id="save" disabled>Choose USB port and save Wi-Fi</button>
+</form>
+<p id="wifi-state" role="status"></p>
+</section>
+<section aria-labelledby="status-title"><h2 id="status-title">3. Check the connection</h2>
+<p>USB detection and Wi-Fi setup are separate. The printer still needs a physical test print; see the <a href="../">project guide</a>.</p>
+<button id="status" disabled>Choose USB port and check status</button><pre id="status-log" aria-live="polite"></pre>
+</section>
+<p class="aside">If the board won’t enter flashing mode: hold BOOT, tap RESET, release BOOT and retry. For normal diagnostics, tap RESET without BOOT.</p>
+</main><script type="module" src="setup.mjs"></script></body></html>
