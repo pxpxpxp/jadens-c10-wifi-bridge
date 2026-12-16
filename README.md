@@ -4,7 +4,7 @@ Add local-network printing to a JADENS C10 through a Freenove **FNK0085B ESP32-S
 
 ## AirPrint 0.2.2 beta: browser setup
 
-**[Open the AirPrint flasher](https://pxpxpxpxp.github.io/jadens-c10-wifi-bridge/airprint/)** in desktop Chrome or Edge. You can also download the standalone HTML from the [project site](https://pxpxpxpxp.github.io/jadens-c10-wifi-bridge/#install) and open it directly. No Terminal or Python is needed.
+**[Open the AirPrint flasher](https://pxpxpxp.github.io/jadens-c10-wifi-bridge/airprint/)** in desktop Chrome or Edge. You can also download the standalone HTML from the [project site](https://pxpxpxp.github.io/jadens-c10-wifi-bridge/#install) and open it directly. No Terminal or Python is needed.
 
 Connect the Mac to **USB-UART** and the powered C10 to **USB/OTG**. Select AirPrint 0.2.2, flash, reset the Freenove, then enter your trusted 2.4 GHz Wi-Fi details in the same wizard. Start with one sample 4×6 label. The browser sends credentials over USB, never to the site. Only the Freenove is flashed.
 
