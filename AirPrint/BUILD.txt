@@ -1,0 +1,27 @@
+0.2.2: rebuilt in PlatformIO espressif32 6.12.0 with ESP-IDF 5.5.0. The original 0.2.1 build record follows for comparison.
+
+C10 AirPrint 0.2.1 beta build
+Host: Linux x86_64. PlatformIO espressif32 6.12.0 / ESP-IDF 5.5.0.
+Source incorporates MIT-licensed esp32-usb-to-airprint @ 2b8d5fca6cdcd5c5734800c58464a7d67691abe2 (ngxson).
+To rebuild: cd Source/upstream && pio run -e esp32s3
+Host tests: cd Source && ./test.sh
+The log is host-side and does not verify physical discovery, PSRAM or printing.
+CONFIG_ESPTOOLPY_FLASHMODE="dio"
+CONFIG_ESPTOOLPY_FLASHFREQ="80m"
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED=80
+CONFIG_ESP_CONSOLE_UART_NUM=0
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+Checking size .pio/build/esp32s3/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [==        ]  15.2% (used 49696 bytes from 327680 bytes)
+Flash: [==        ]  22.1% (used 925419 bytes from 4194304 bytes)
+Building .pio/build/esp32s3/firmware.bin with action:
+  "$PYTHONEXE" "$OBJCOPY" --chip esp32s3 elf2image --flash_mode ${__get_board_flash_mode(__env__)} --flash_freq ${__get_board_f_image(__env__)} --flash_size 16MB --elf-sha256-offset 0xb0 -o $TARGET $SOURCES
+Building .pio/build/esp32s3/firmware.bin
+esptool.py v4.9.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+========================= [SUCCESS] Took 50.54 seconds =========================

@@ -2,22 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Add local-network Wi-Fi printing to a JADENS C10 via its USB port with an ESP32-S3. Hardware, firmware, and beta setup notes.">
+<meta name="description" content="Add local-network Wi-Fi printing to a JADENS C10 via its USB port with an ESP32-S3. AirPrint beta, original Wi-Fi bridge, and browser setup.">
 <title>JADENS C10 Wi-Fi Bridge</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="wrap mast"><a class="word" href="./">C10<span> / </span>WI-FI BRIDGE</a><nav aria-label="Section links"><a href="#how-it-works">How it works</a><a href="#hardware">Hardware</a><a href="#install">Install</a><a href="#testing">Testing</a></nav></header>
 <main>
 <section class="wrap hero"><div>
-<div class="tag">BETA 0.1.2 <span>·</span> ESP32-S3</div>
+<div class="tag">AIRPRINT BETA 0.2.2 <span>·</span> ESP32-S3</div>
 <h1>Keep the printer.<br><em>Lose the long cable.</em></h1>
-<p>Put your JADENS C10 on your home Wi-Fi network through its USB port. A small Freenove board does the bridging, so you can print from a Mac without a Raspberry Pi or a vendor mobile app.</p>
-<div class="buttons"><a class="primary" href="setup/">Open guided setup</a><a class="secondary" href="downloads/C10-Freenove-FNK0085B-16MB-WiFi-Beta-0.1.2.zip">Download firmware</a></div>
+<p>Put your JADENS C10 on your home Wi-Fi network through its USB port. A small Freenove board does the bridging, so you can print without a Raspberry Pi or a vendor mobile app. Choose AirPrint for iPhone or Mac, or keep the original Mac-driver bridge.</p>
+<div class="buttons"><a class="primary" href="airprint/">Open AirPrint browser setup</a><a class="secondary" href="setup/">Original Wi-Fi setup</a></div>
 </div><figure class="product-photo">
 <div class="photo-window"><img src="images/jadens-c10-in-use.webp" width="1280" height="720" alt="Real black and blue JADENS C10 on a workbench with its power button lit and pink printed labels feeding out" fetchpriority="high"></div>
 <figcaption>C10 in use <a href="https://www.youtube.com/watch?v=spl4OCzT51w">JADENS demo still</a></figcaption>
 </figure></section>
-<section class="wrap strip" aria-label="Print path"><div><small>01 · PREPARE</small><strong>Mac + C10 driver</strong></div><div><small>02 · SEND</small><strong>Wi-Fi / TCP 9100</strong></div><div><small>03 · RELAY</small><strong>Freenove FNK0085B</strong></div><div><small>04 · PRINT</small><strong>USB → JADENS C10</strong></div></section>
+<section class="wrap strip" aria-label="Print path"><div><small>01 · PREPARE</small><strong>iPhone or Mac</strong></div><div><small>02 · SEND</small><strong>Wi-Fi / IPP or TCP 9100</strong></div><div><small>03 · RELAY</small><strong>Freenove FNK0085B</strong></div><div><small>04 · PRINT</small><strong>USB → JADENS C10</strong></div></section>
 <section class="wrap panel" id="how-it-works"><div class="tag">THE LITTLE WI-FI TRICK</div>
 <h2>The bridge does the wireless part.</h2>
 <p class="how-copy">Your Mac sends a print job over Wi-Fi to the Freenove. The board forwards those bytes to the C10 over USB. The printer stays exactly as it is.</p>
@@ -27,17 +27,15 @@
 <div class="tag">PARTS LIST</div><h2>What to have on hand</h2>
 <div class="cards"><article><h3>A JADENS C10</h3><p>Keep its own power supply and USB printer cable. No printer firmware changes are needed.</p></article>
 <article><h3>Freenove FNK0085B</h3><p>Use the ESP32-S3 variant with <strong>16 MB flash</strong>. Add a USB data cable for the Mac and a USB-C OTG adapter for the printer.</p></article>
-<article><h3>Mac + trusted Wi-Fi</h3><p>Use the C10/BY-C10 driver and a trusted 2.4 GHz network on the same LAN. Preview works as the test app; Croplet is optional.</p></article></div>
+<article><h3>Mac + trusted Wi-Fi</h3><p>Use a trusted 2.4 GHz network. Keep your Mac or iPhone on the same LAN. Only the original 0.1.2 mode needs the C10/BY-C10 Mac driver.</p></article></div>
 </section>
-<section class="wrap panel" id="install"><div class="tag">SETUP</div><h2>USB first, then Wi-Fi</h2><p>On desktop Chrome or Edge, use <a href="setup/">the guided setup</a> to choose the firmware, flash it over USB, and enter Wi-Fi details without Terminal. The setup page sends your Wi-Fi details straight to the board over USB.</p>
-<ol class="steps"><li><strong>Confirm the USB connection.</strong> Use <a href="downloads/C10-Freenove-FNK0085B-16MB-Beta-0.1.1.zip">USB Diagnostics</a> to confirm that the Freenove recognizes the C10 before changing to the Wi-Fi image.</li>
-<li><strong>Flash the bridge.</strong> Use the <a href="downloads/C10-Freenove-FNK0085B-16MB-WiFi-Beta-0.1.2.zip">16 MB bridge firmware ZIP</a>. Only the board is flashed, not the printer. Keep the Mac cable on USB-UART and the powered printer on USB/OTG.</li>
-<li><strong>Join Wi-Fi.</strong> Enter the network name and password locally over USB. Confirm the board logs that the printer is ready and shows a Wi-Fi address.</li>
-<li><strong>Print one label.</strong> Add JADENS C10 in Printers &amp; Scanners with the C10 driver. If Bonjour doesn't show it, use HP Jetdirect – Socket at the logged IP with the same driver. Print one 4×6 label at actual size from Preview.</li></ol>
-<p><a href="guide.html">Full Terminal flashing and troubleshooting guide →</a></p></section>
-<section class="wrap panel" id="testing"><div class="tag">BENCH NOTES</div><h2>What worked, and what's next</h2>
-<div class="cards testing"><article><h3>Confirmed on hardware</h3><p>The 16 MB board booted diagnostics. The powered C10 appeared as <code>353d:124d</code>, named <code>Printer</code>, with interface <code>07/01/02</code> and bulk OUT endpoint <code>0x02</code>.</p></article><article><h3>Still to verify on hardware</h3><p>The updated build accepts that exact USB ID. Bridge binding, Wi-Fi, macOS discovery, printing, and reconnect behavior remain beta checks. A completed USB transfer doesn't confirm a label came out.</p></article></div>
-<aside><strong>Keep it on a trusted LAN.</strong> TCP 9100 has no authentication. Don't forward it to the internet. The bridge forwards printer-ready bytes; it isn't AirPrint, IPP, or a PDF renderer.</aside>
+<section class="wrap panel" id="install"><div class="tag">BROWSER SETUP</div><h2>Pick your firmware</h2>
+<div class="cards"><article><h3>AirPrint 0.2.2 · Beta</h3><p>Install from desktop Chrome or Edge. Flash, save Wi-Fi, and try one 4×6 test label. Adds local IPP/AirPrint and replaces the old TCP 9100 service while installed.</p><p><a href="airprint/">Open the flasher →</a><br><a href="airprint/index.html" download="JADENS-C10-AirPrint-0.2.2.html">Download the standalone HTML →</a></p></article>
+<article><h3>Wi-Fi Bridge 0.1.2 · Fallback</h3><p>For the original Mac driver and Jetdirect queue. Restore it with the rollback option in the AirPrint flasher, or use the original setup page.</p><p><a href="setup/">Original guided setup →</a><br><a href="downloads/C10-Freenove-FNK0085B-16MB-WiFi-Beta-0.1.2.zip">Original firmware ZIP →</a></p></article>
+<article><h3>Connect the two USB ports</h3><p>Close any serial monitor. Connect the Mac to <strong>USB-UART</strong> and the powered C10 to <strong>USB/OTG</strong>. The browser flashes only the Freenove and sends the Wi-Fi details to it over USB.</p><p><a href="guide.html">Original bridge Terminal guide →</a></p></article></div></section>
+<section class="wrap panel" id="testing"><div class="tag">BENCH NOTES</div><h2>What’s been tested</h2>
+<div class="cards testing"><article><h3>AirPrint on one physical setup</h3><p>The project owner reported 0.2.2 working after powering on the C10. The firmware build, 4×6 raster tests, and simulated browser flashing passed. Repeat power-cycle recovery and broader testing are still open.</p></article><article><h3>Known USB identity</h3><p>The powered C10 reported <code>353d:124d</code>, interface <code>07/01/02</code>, and bulk OUT <code>0x02</code>. These builds target the 16 MB FNK0085B only.</p></article></div>
+<aside><strong>Keep it on a trusted LAN.</strong> These print services do not authenticate local clients. Never forward their ports to the internet. If a label is interrupted, cancel the job, power-cycle the C10, and reset the Freenove before printing again.</aside>
 </section>
 </main>
 <footer class="wrap">Independent project; not affiliated with JADENS, Beeprt, or Freenove.</footer>

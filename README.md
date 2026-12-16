@@ -1,8 +1,20 @@
 # JADENS C10 Wi-Fi Bridge
 
-Add local-network Wi-Fi printing to a **JADENS C10** thermal label printer through its USB port without replacing it, dedicating a Raspberry Pi, or using a vendor mobile app. A small **Freenove FNK0085B** handles the USB connection. A Mac prints using the C10 driver; Croplet is optional.
+Add local-network printing to a JADENS C10 through a Freenove **FNK0085B ESP32-S3 with 16 MB flash**, without a Raspberry Pi or vendor mobile app.
 
-**Beta:** The printer has been detected over USB on the actual hardware. Wi-Fi association, Bonjour discovery in macOS, and a physical print from the network have not been verified. Don't assume other printer or board revisions work.
+## AirPrint 0.2.2 beta: browser setup
+
+**[Open the AirPrint flasher](https://pxpxpxpxp.github.io/jadens-c10-wifi-bridge/airprint/)** in desktop Chrome or Edge. You can also download the standalone HTML from the [project site](https://pxpxpxpxp.github.io/jadens-c10-wifi-bridge/#install) and open it directly. No Terminal or Python is needed.
+
+Connect the Mac to **USB-UART** and the powered C10 to **USB/OTG**. Select AirPrint 0.2.2, flash, reset the Freenove, then enter your trusted 2.4 GHz Wi-Fi details in the same wizard. Start with one sample 4×6 label. The browser sends credentials over USB, never to the site. Only the Freenove is flashed.
+
+The owner reported AirPrint working on one physical setup with the C10 powered on. Firmware build, raster and IPP host tests, and simulated Chromium setup passed. This remains a beta: repeat cold-boot testing and broader compatibility have not been independently verified. [AirPrint source](AirPrint/upstream/) · [Review and tests](AirPrint/REVIEW.md).
+
+AirPrint replaces the raw TCP 9100 service while installed. On a Mac add **JADENS C10 AirPrint Beta** as a new AirPrint queue. Preserve the old Mac-driver queue for fallback. The same flasher offers a separate **Wi-Fi Bridge 0.1.2** rollback; the original installer and guide remain below. Neither mode authenticates clients, so use a trusted LAN and never forward print ports to the internet.
+
+## Original Wi-Fi Bridge 0.1.2
+
+The sections below describe the original raw Wi-Fi bridge, not AirPrint 0.2.2. Croplet is optional. On the original hardware, USB identification was verified; raw-bridge physical network printing was not independently verified.
 
 ## What you need
 
