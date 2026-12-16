@@ -26,6 +26,6 @@ old=(pkg/'rollback-0.1.2/partitions.bin').read_bytes()
 assert pt[:32]==old[:32], 'NVS partition differs from previous bridge'
 assert struct.unpack_from('<HBBII',pt,32)==(0x50aa,0,0,0x10000,0x400000)
 assert pt[64:80]==b'\xeb\xeb'+b'\xff'*14 and pt[80:96]==hashlib.md5(pt[:64]).digest(), 'partition table checksum invalid'
-assert b'Freenove FNK0085B / C10 AirPrint beta 0.2.2' in app
+assert b'Freenove FNK0085B / C10 AirPrint 1.0' in app
 assert b'BETAsecret' not in app
 print('ESP32-S3 image headers/checksum/SHA and partition layout verified; NVS retained.')

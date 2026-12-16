@@ -1,4 +1,4 @@
-# AirPrint 0.2.2 beta
+# AirPrint 1.0
 
 [Desktop Chrome or Edge browser flasher](https://pxpxpxp.github.io/jadens-c10-wifi-bridge/airprint/). The standalone page embeds the verified AirPrint and rollback images; it uses no third-party runtime requests. Use only on a trusted LAN.
 

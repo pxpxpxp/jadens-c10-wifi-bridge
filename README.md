@@ -2,19 +2,21 @@
 
 Add local-network printing to a JADENS C10 through a Freenove **FNK0085B ESP32-S3 with 16 MB flash**, without a Raspberry Pi or vendor mobile app.
 
-## AirPrint 0.2.2 beta: browser setup
+## AirPrint 1.0: browser setup
 
 **[Open the AirPrint flasher](https://pxpxpxp.github.io/jadens-c10-wifi-bridge/airprint/)** in desktop Chrome or Edge. You can also download the standalone HTML from the [project site](https://pxpxpxp.github.io/jadens-c10-wifi-bridge/#install) and open it directly. No Terminal or Python is needed.
 
-Connect the Mac to **USB-UART** and the powered C10 to **USB/OTG**. Select AirPrint 0.2.2, flash, reset the Freenove, then enter your trusted 2.4 GHz Wi-Fi details in the same wizard. Start with one sample 4×6 label. The browser sends credentials over USB, never to the site. Only the Freenove is flashed.
+Connect the Mac to **USB-UART** and the powered C10 to **USB/OTG**. Select AirPrint 1.0, flash, reset the Freenove, then enter your trusted 2.4 GHz Wi-Fi details in the same wizard. Start with one sample 4×6 label. The browser sends credentials over USB, never to the site. Only the Freenove is flashed.
 
-The owner reported AirPrint working on one physical setup with the C10 powered on. Firmware build, raster and IPP host tests, and simulated Chromium setup passed. This remains a beta: repeat cold-boot testing and broader compatibility have not been independently verified. [AirPrint source](AirPrint/upstream/) · [Review and tests](AirPrint/REVIEW.md).
+1.0 adds a C10-shaped icon and removes the suffix from the advertised printer name. The owner reported AirPrint 0.2.2 working on one physical setup. The 1.0 firmware build, raster and IPP host tests (including serving the exact icon), and simulated Chromium setup passed. Print-dialog icon display and cold-boot recovery still need physical verification. [AirPrint source](AirPrint/upstream/) · [Review and tests](AirPrint/REVIEW.md).
 
-AirPrint replaces the raw TCP 9100 service while installed. On a Mac add **JADENS C10 AirPrint Beta** as a new AirPrint queue. Preserve the old Mac-driver queue for fallback. The same flasher offers a separate **Wi-Fi Bridge 0.1.2** rollback; the original installer and guide remain below. Neither mode authenticates clients, so use a trusted LAN and never forward print ports to the internet.
+AirPrint replaces the raw TCP 9100 service while installed. On a Mac add **JADENS C10 AirPrint** as a new AirPrint queue. Preserve the old Mac-driver queue for fallback. The same flasher offers a separate **Wi-Fi Bridge 0.1.2** rollback; the original installer and guide remain below. Neither mode authenticates clients, so use a trusted LAN and never forward print ports to the internet.
+
+[1.0 release notes](AirPrint/CHANGES.md) · [Firmware and source ZIP](https://pxpxpxp.github.io/jadens-c10-wifi-bridge/downloads/JADENS-C10-AirPrint-1.0.zip) · [Previous AirPrint 0.2.2 flasher](https://pxpxpxp.github.io/jadens-c10-wifi-bridge/airprint/0.2.2.html)
 
 ## Original Wi-Fi Bridge 0.1.2
 
-The sections below describe the original raw Wi-Fi bridge, not AirPrint 0.2.2. Croplet is optional. On the original hardware, USB identification was verified; raw-bridge physical network printing was not independently verified.
+The sections below describe the original raw Wi-Fi bridge, not AirPrint 1.0. Croplet is optional. On the original hardware, USB identification was verified; raw-bridge physical network printing was not independently verified.
 
 ## What you need
 

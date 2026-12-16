@@ -14,7 +14,7 @@
 
 extern const printer_driver_t jadens_c10_driver;
 static const char *TAG = "c10_airprint";
-#define NAME "JADENS C10 AirPrint Beta"
+#define NAME "JADENS C10 AirPrint"
 #define HOSTNAME "jadens-c10-airprint"
 static bool ready(void)
 {
@@ -57,7 +57,7 @@ static esp_err_t announce(void)
 }
 void app_main(void)
 {
-    puts("Freenove FNK0085B / C10 AirPrint beta 0.2.2");
+    puts("Freenove FNK0085B / C10 AirPrint 1.0");
     if (heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM) < 512*1024) {
         ESP_LOGE(TAG,"PSRAM unavailable; printing disabled");
         return;

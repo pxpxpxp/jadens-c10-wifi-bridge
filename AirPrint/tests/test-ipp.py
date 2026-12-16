@@ -28,7 +28,7 @@ def run(dest):
             except ConnectionRefusedError: time.sleep(.05)
         else: raise RuntimeError('listener did not start')
         assert st==0
-        for term in (b'na_index-4x6_4x6in',b'W8',b'RS300',b'image/urf',b'JADENS C10'):
+        for term in (b'na_index-4x6_4x6in',b'W8',b'RS300',b'image/urf',b'JADENS C10',b'printer-icons',b'/icon.png'):
             assert term in payload,term
         f=attr(0x49,'document-format','image/urf')
         gray=(root/'out/gray.urf').read_bytes()
@@ -59,6 +59,12 @@ def run(dest):
         resp=c.getresponse()
         assert resp.status==200 and resp.getheader("Content-Type")=="text/plain; charset=utf-8"
         assert resp.read()==b"IPP print service. Use your system print dialog.\n"
+        c.close()
+        c=http.client.HTTPConnection("127.0.0.1",port,timeout=3)
+        c.request("GET","/icon.png")
+        resp=c.getresponse()
+        assert resp.status==200 and resp.getheader("Content-Type")=="image/png"
+        assert resp.read()==(root.parents[1]/"docs/airprint/c10-icon.png").read_bytes()
         c.close()
         print("GET / is static plain text; no job metadata in the page.")
         print('IPP: 4x6/300dpi/URF advertised; 10 exact TSPL jobs (5 chunked); Letter/A4/landscape fit; Create-Job/Send-Document and PWG passed; truncated/oversize/wrong DPI reject with no printer bytes.')

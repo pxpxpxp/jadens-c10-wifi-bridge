@@ -103,7 +103,7 @@ static void provision(void *arg)
             continue;
         }
         line[at]=0;
-        if (!bad && !strcmp(line,"status")) puts("Freenove FNK0085B / C10 beta 0.2.2 (airprint)");
+        if (!bad && !strcmp(line,"status")) puts("Freenove FNK0085B / C10 AirPrint 1.0 (airprint)");
         if (!bad && !strncmp(line,"ssid ",5)) {
             memset(&c,0,sizeof(c));
             if (valid(line+5,1,32)) {
@@ -141,7 +141,7 @@ esp_err_t wifi_start(const char *hostname)
     ESP_RETURN_ON_ERROR(nvs_flash_init(), TAG, "nvs");
     struct creds c = {0};
     if (!read_creds(&c)) {
-        puts("No AirPrint Wi-Fi settings yet. Run setup-wifi.py on the Mac.");
+        puts("No AirPrint Wi-Fi settings yet. Open the browser flasher to save Wi-Fi.");
         return ESP_ERR_NOT_FOUND;
     }
     ESP_RETURN_ON_ERROR(esp_netif_init(), TAG, "netif");

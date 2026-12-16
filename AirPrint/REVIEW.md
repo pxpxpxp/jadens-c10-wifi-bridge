@@ -8,7 +8,7 @@
   as one write from address zero. Check each write with esptool-js device MD5.
 - Provision over USB only after a supported firmware status response. Keep the
   page local, clear the password field, and don't echo the password into the UI.
-- AirPrint 0.2.2 can identify itself on demand but does not return live Wi-Fi or
+- AirPrint 1.0 can identify itself on demand but does not return live Wi-Fi or
   USB state through that command. Do not show “ready” from that reply alone.
 - USB host/PSRAM initialization, IPP/mDNS discovery, real flash, label cut/feeds,
   and recovery timing need a physical test. A write report is not paper output.
@@ -32,7 +32,7 @@ The old board webpage rendered print-job names as HTML. The 0.2.2 image from
 the patched ESP32 build serves static plain text at the root and does not
 display job metadata. The original IPP and mDNS paths remain in the firmware.
 The host IPP suite and static text response check passed on the changed source.
-Network back-pressure, cancellation concurrency, interrupted USB delivery, and
+AirPrint 1.0 retains this change. Network back-pressure, cancellation concurrency, interrupted USB delivery, and
 reconnection still need to be tested on the board.
 
 Re-run local logic tests with `node tests/smoke.mjs` and `node tests/loader.mjs`.
